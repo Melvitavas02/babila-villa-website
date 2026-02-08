@@ -122,36 +122,34 @@ const gallery = [
 
       {/* Hero Section */}
     {/* Hero Section */}
-<section className="pt-20 px-6">
-  <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
+{/* Hero Section */}
+<section className="pt-20 px-4">
+  <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-8 items-center">
 
     {/* LEFT CONTENT */}
-    <div>
+    <div className="text-center md:text-left">
       <p className="text-sm tracking-widest text-gray-500 mb-2">
         PRIVATE VILLA STAY
       </p>
 
-      <h1 className="text-5xl font-bold text-[#6f472c] leading-tight">
+      <h1 className="text-4xl sm:text-5xl font-bold text-[#6f472c] leading-tight">
         BABILA VILLA
       </h1>
 
-      <p className="mt-4 text-gray-600 text-lg">
+      <p className="mt-4 text-gray-600">
         Guest House & Homestay near Bambila Mosque.
         Experience comfort, space, and peaceful surroundings.
       </p>
 
-      <div className="mt-6 flex gap-4">
+      <div className="mt-6 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
         <Link href="#contact">
-          <Button className="rounded-full px-8 bg-[#6f472c]">
+          <Button className="rounded-full px-6 bg-[#8b5e3c]">
             Book Your Stay
           </Button>
         </Link>
 
         <Link href="#gallery">
-          <Button
-            variant="outline"
-            className="rounded-full px-8 border-[#6f472c] text-[#6f472c]"
-          >
+          <Button variant="outline" className="rounded-full px-6">
             View Gallery
           </Button>
         </Link>
@@ -159,13 +157,16 @@ const gallery = [
     </div>
 
     {/* RIGHT IMAGE */}
-    <div className="relative h-[420px] rounded-3xl overflow-hidden shadow-xl">
-      <Image
-        src="/hero.jpeg"
-        alt="Babila Villa"
-        fill
-        className="object-cover"
-      />
+    <div className="relative h-[260px] sm:h-[320px] md:h-[420px] rounded-2xl overflow-hidden shadow-lg">
+     <Image
+  src="/hero.jpeg"
+  alt="BABILA VILLA"
+  fill
+  priority
+  sizes="100vw"
+  className="object-cover"
+/>
+
     </div>
 
   </div>
@@ -234,13 +235,15 @@ const gallery = [
           onClick={() => setShowAllPhotos(true)}
           className="relative overflow-hidden rounded-2xl cursor-pointer group"
         >
-          <Image
-            src={item.image}
-            alt={item.alt}
-            width={500}
-            height={350}
-            className="object-cover w-full h-full transition duration-500 group-hover:scale-110"
-          />
+        <Image
+  src={item.image}
+  alt={item.alt}
+  width={800}
+  height={600}
+  sizes="(max-width: 768px) 100vw, 50vw"
+  className="rounded-2xl object-cover w-full"
+/>
+
 
           {/* hover overlay */}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/30 transition duration-300" />
